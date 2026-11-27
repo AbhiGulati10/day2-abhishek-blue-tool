@@ -1,0 +1,79 @@
+╭──────────────────────────────────────────╮
+│ Log Analyzer CLI v1.0.0                  │
+│ File: sample_input/sample.log            │
+│ Lines: 252 total, 252 parsed, 0 unparsed │
+╰──────────────────────────────────────────╯
+                 Indicator Summary                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┓
+┃ Indicator                  ┃ Count ┃ Status     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━┩
+│ Failed SSH logins          │    50 │ suspicious │
+│ Invalid SSH user attempts  │     8 │ suspicious │
+│ Successful SSH logins      │     9 │ info       │
+│ SSH brute-force IPs        │     2 │ suspicious │
+│ HTTP requests (total)      │   185 │ info       │
+│ HTTP 404 (Not Found)       │    31 │ suspicious │
+│ HTTP 401/403 (Auth errors) │    22 │ suspicious │
+│ HTTP 5xx (Server errors)   │     5 │ suspicious │
+│ Attack-pattern requests    │    33 │ suspicious │
+│ Scanner user-agents        │    41 │ suspicious │
+└────────────────────────────┴───────┴────────────┘
+         Top Failed SSH Source IPs          
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ IP                         ┃       Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ 203.0.113.45               │          40 │
+│ 203.0.113.77               │           8 │
+│ 192.0.2.11                 │           1 │
+│ 192.0.2.10                 │           1 │
+└────────────────────────────┴─────────────┘
+         Top Targeted SSH Usernames         
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ Username                ┃          Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ oracle                  │              9 │
+│ root                    │              8 │
+│ admin                   │              7 │
+│ git                     │              7 │
+│ test                    │              7 │
+└─────────────────────────┴────────────────┘
+               Top 404 Paths                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Path                        ┃      Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ /admin/                     │          4 │
+│ /old/                       │          4 │
+│ /config.php                 │          3 │
+│ /test.php                   │          3 │
+│ /server-status              │          3 │
+└─────────────────────────────┴────────────┘
+             Top 404 Source IPs             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ IP                         ┃       Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ 198.51.100.23              │          26 │
+│ 198.51.100.99              │           4 │
+│ 192.0.2.12                 │           1 │
+└────────────────────────────┴─────────────┘
+           Attack Types Detected            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┓
+┃ Type                           ┃   Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━┩
+│ Sensitive file probe           │      21 │
+│ Path traversal                 │       6 │
+│ SQL injection                  │       4 │
+│ XSS                            │       2 │
+└────────────────────────────────┴─────────┘
+                                              Alerts                                              
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Severity ┃ Type                    ┃ Detail                                                    ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ CRITICAL │ Possible SSH compromise │ 203.0.113.45 logged in as 'deploy' after 40 failures      │
+│ HIGH     │ SSH brute force         │ 203.0.113.45 had 40 failed SSH logins (threshold 5)       │
+│ HIGH     │ SSH brute force         │ 203.0.113.77 had 8 failed SSH logins (threshold 5)        │
+│ HIGH     │ Web attack patterns     │ 198.51.100.23 sent 21 requests matching attack signatures │
+│ HIGH     │ Web attack patterns     │ 198.51.100.99 sent 12 requests matching attack signatures │
+│ MEDIUM   │ Scanner user-agent      │ 198.51.100.23 used scanner tooling in 41 requests         │
+└──────────┴─────────────────────────┴───────────────────────────────────────────────────────────┘
+
+Report saved to sample_output/report.json
