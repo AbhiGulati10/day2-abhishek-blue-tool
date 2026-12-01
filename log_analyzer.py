@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Log Analyzer CLI
 
-Parses a server .log file containing SSH (sshd) auth lines and/or web access
+Parses a server .log file containing SSH (sshd) auth lines and web access
 lines (Apache/Nginx "combined" format), extracts security indicators, prints
 a summary table in the terminal and writes a JSON report.
 
