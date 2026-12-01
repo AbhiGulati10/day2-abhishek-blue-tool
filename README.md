@@ -67,10 +67,10 @@ source venv/bin/activate          # Windows: venv\\Scripts\\activate
 pip install -r requirements.txt
 
 # 4. (Optional) regenerate the synthetic log
-python generate\_sample\_log.py
+python generate_sample_log.py
 
 # 5. Run the analyzer
-python log\_analyzer.py --input sample\_input/sample.log --output sample\_output/report.json
+python log_analyzer.py --input sample_input/sample.log --output sample_output/report.json
 ```
 
 **Options**
@@ -89,7 +89,7 @@ Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
 
 ### Screenshots
 
-<img width="815" height="612" alt="terminal\_run" src="https://github.com/user-attachments/assets/dd7fab16-31ae-40bb-b84a-a257972bc109" />
+<img width="815" height="612" alt="terminal_run" src="https://github.com/user-attachments/assets/dd7fab16-31ae-40bb-b84a-a257972bc109" />
 
 
 
@@ -98,7 +98,7 @@ Terminal output (text)
 ```text
 ╭──────────────────────────────────────────╮
 │ Log Analyzer CLI v1.0.0                  │
-│ File: sample\_input/sample.log            │
+│ File: sample_input/sample.log            │
 │ Lines: 252 total, 252 parsed, 0 unparsed │
 ╰──────────────────────────────────────────╯
                  Indicator Summary                 
@@ -174,10 +174,10 @@ Terminal output (text)
 │ MEDIUM   │ Scanner user-agent      │ 198.51.100.23 used scanner tooling in 41 requests         │
 └──────────┴─────────────────────────┴───────────────────────────────────────────────────────────┘
 
-Report saved to sample\_output/report.json
+Report saved to sample_output/report.json
 ```
 
-### `sample\_output/report.json` (excerpt, full file in the folder)
+### `sample_output/report.json` (excerpt, full file in the folder)
 
 ```json
 {
@@ -191,16 +191,16 @@ Report saved to sample\_output/report.json
     "unparsed": 0
   },
   "summary": {
-    "ssh\_failed\_logins": 50,
-    "ssh\_invalid\_user\_attempts": 8,
-    "ssh\_successful\_logins": 9,
-    "ssh\_brute\_force\_ips": 2,
-    "http\_requests": 185,
-    "http\_404": 31,
-    "http\_401\_403": 22,
-    "http\_5xx": 5,
-    "attack\_pattern\_requests": 33,
-    "scanner\_user\_agent\_requests": 41
+    "ssh_failed_logins": 50,
+    "ssh_invalid_user_attempts": 8,
+    "ssh_successful_logins": 9,
+    "ssh_brute_force_ips": 2,
+    "http_requests": 185,
+    "http_404": 31,
+    "http_401_403": 22,
+    "http_5xx": 5,
+    "attack_pattern_requests": 33,
+    "scanner_user_agent_requests": 41
   },
   "alerts": \[
     {
@@ -228,7 +228,7 @@ Report saved to sample\_output/report.json
 pre-compiled regular expressions for SSH failures, invalid users, accepted logins and web requests.
 2. Web paths are URL-decoded before signature matching, so encoded payloads such as `%3Cscript%3E` are still caught.
 3. Per-IP failure counters are kept in file order, which is how a *login after failures* is detected.
-4. `build\_report()` aggregates counts, ranks top offenders with `Counter.most\_common`, and creates severity-ranked alerts.
+4. `build_report()` aggregates counts, ranks top offenders with `Counter.most_common`, and creates severity-ranked alerts.
 5. `render()` prints the tables using the `rich` library, and the report is written with `json.dump`.
 
 ## Validation
@@ -236,8 +236,8 @@ pre-compiled regular expressions for SSH failures, invalid users, accepted login
 The tool's counts were cross-checked against plain `grep` on the same file:
 
 ```bash
-grep -c "Failed password" sample\_input/sample.log     # 50  -> matches "Failed SSH logins"
-grep -c '" 404 ' sample\_input/sample.log              # 31  -> matches "HTTP 404"
+grep -c "Failed password" sample_input/sample.log     # 50  -> matches "Failed SSH logins"
+grep -c '" 404 ' sample_input/sample.log              # 31  -> matches "HTTP 404"
 ```
 
 Raising `--threshold` to 20 drops the 8-attempt password sprayer from the brute-force alerts and keeps the 40-attempt attacker.
