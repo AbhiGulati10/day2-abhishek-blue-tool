@@ -1,55 +1,44 @@
-# Log Analyzer CLI
+Log Analyzer CLI
+	
+Candidate Name	Abhishek Gulati
+Track	Blue Team
+Tool Name	Log Analyzer CLI
+Time Spent	1 hour 58 minutes
 
-|||
-|-|-|
-|**Candidate Name**|Abhishek Gulati|
-|**Track**|Blue Team|
-|**Tool Name**|Log Analyzer CLI|
-|**Time Spent**|1 hour 58 minutes|
-
-## Tool Description
-
+Tool Description
 Log Analyzer CLI is a Python command-line tool that reads a server `.log` file, extracts
 security indicators, prints a colour-coded summary in the terminal, and saves a structured
 `report.json`.
-
 It understands two common log formats in the same file:
-
-* **SSH auth logs** (`sshd` syslog lines)
-* **Web access logs** (Apache / Nginx "combined" format)
-
-**Indicators extracted**
-
-|Area|Indicator|
-|-|-|
-|SSH|Failed password logins, invalid-user attempts, top attacking IPs, top targeted usernames|
-|SSH|**Brute-force detection**: any IP with >= N failures (default 5, configurable)|
-|SSH|**Possible compromise**: a successful login from an IP that previously had >= N failures|
-|HTTP|404 responses (top paths and top source IPs), 401/403 auth errors, 5xx server errors|
-|HTTP|Attack signatures: SQL injection, path traversal, XSS, sensitive-file probes (`/.env`, `/.git`, `wp-login`...)|
-|HTTP|Scanner user-agents (sqlmap, nikto, zgrab, nmap, gobuster...)|
-
+SSH auth logs (`sshd` syslog lines)
+Web access logs (Apache / Nginx "combined" format)
+Indicators extracted
+Area	Indicator
+SSH	Failed password logins, invalid-user attempts, top attacking IPs, top targeted usernames
+SSH	Brute-force detection: any IP with >= N failures (default 5, configurable)
+SSH	Possible compromise: a successful login from an IP that previously had >= N failures
+HTTP	404 responses (top paths and top source IPs), 401/403 auth errors, 5xx server errors
+HTTP	Attack signatures: SQL injection, path traversal, XSS, sensitive-file probes (`/.env`, `/.git`, `wp-login`...)
+HTTP	Scanner user-agents (sqlmap, nikto, zgrab, nmap, gobuster...)
 Every alert gets a severity (CRITICAL / HIGH / MEDIUM) so the most important findings appear first.
-
-## Project Structure
-
+Project Structure
 ```
 day2-abhishek-blue-tool/
 ├── README.md
 ├── requirements.txt
 ├── log_analyzer.py          <- the tool
 ├── generate_sample_log.py   <- creates the synthetic test log
-├── sample_input/sample.log  <- synthetic log (RFC 5737 documentation IPs only)
+├── sample_input/
+│   └── sample.log           <- synthetic log (RFC 5737 documentation IPs only)
 ├── sample_output/
 │   ├── report.json          <- generated JSON report
 │   └── terminal_output.txt  <- generated terminal summary (text)
-└── screenshots/terminal_run.png
+└── screenshots/
+    ├── terminal_run.png     <- screenshot: end of run (alerts)
+    └── terminal_run2.png    <- screenshot: start of run (command + summary)
 ```
-
-## How to Run
-
+How to Run
 Requires Python 3.8+.
-
 ```bash
 # 1. Clone and enter the repo
 git clone https://github.com/AbhiGulati10/day2-abhishek-blue-tool.git
@@ -57,7 +46,7 @@ cd day2-abhishek-blue-tool
 
 # 2. (Optional) virtual environment
 python3 -m venv venv
-source venv/bin/activate          # Windows: venv\\Scripts\\activate
+source venv/bin/activate          # Windows: venv\Scripts\activate
 
 # 3. Install dependencies
 pip install -r requirements.txt
@@ -68,27 +57,19 @@ python generate_sample_log.py
 # 5. Run the analyzer
 python log_analyzer.py --input sample_input/sample.log --output sample_output/report.json
 ```
-
-**Options**
-
-|Flag|Meaning|Default|
-|-|-|-|
-|`-i`, `--input`|Log file to analyze (required)|-|
-|`-o`, `--output`|JSON report path|`report.json`|
-|`-t`, `--threshold`|Failed SSH logins per IP counted as brute force|`5`|
-|`-n`, `--top`|Rows in each "top" table|`5`|
-|`--svg`|Also save the terminal output as an SVG|off|
-
+Options
+Flag	Meaning	Default
+`-i`, `--input`	Log file to analyze (required)	-
+`-o`, `--output`	JSON report path	`report.json`
+`-t`, `--threshold`	Failed SSH logins per IP counted as brute force	`5`
+`-n`, `--top`	Rows in each "top" table	`5`
+`--svg`	Also save the terminal output as an SVG	off
 Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
-
-## Output Evidence
-
-### Screenshot
+Output Evidence
+Screenshots
 <img width="815" height="612" alt="terminal_run" src="https://github.com/user-attachments/assets/dd7fab16-31ae-40bb-b84a-a257972bc109" />
 
-
-### Terminal output (text)
-
+Terminal output (text)
 ```text
 ╭──────────────────────────────────────────╮
 │ Log Analyzer CLI v1.0.0                  │
@@ -170,9 +151,7 @@ Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
 
 Report saved to sample_output/report.json
 ```
-
-### `sample_output/report.json` (excerpt, full file in the folder)
-
+`sample_output/report.json` (excerpt, full file in the folder)
 ```json
 {
   "tool": {
@@ -185,18 +164,18 @@ Report saved to sample_output/report.json
     "unparsed": 0
   },
   "summary": {
-    "ssh\_failed\_logins": 50,
-    "ssh\_invalid\_user\_attempts": 8,
-    "ssh\_successful\_logins": 9,
-    "ssh\_brute\_force\_ips": 2,
-    "http\_requests": 185,
-    "http\_404": 31,
-    "http\_401\_403": 22,
-    "http\_5xx": 5,
-    "attack\_pattern\_requests": 33,
-    "scanner\_user\_agent\_requests": 41
+    "ssh_failed_logins": 50,
+    "ssh_invalid_user_attempts": 8,
+    "ssh_successful_logins": 9,
+    "ssh_brute_force_ips": 2,
+    "http_requests": 185,
+    "http_404": 31,
+    "http_401_403": 22,
+    "http_5xx": 5,
+    "attack_pattern_requests": 33,
+    "scanner_user_agent_requests": 41
   },
-  "alerts": \[
+  "alerts": [
     {
       "severity": "CRITICAL",
       "type": "Possible SSH compromise",
@@ -215,23 +194,25 @@ Report saved to sample_output/report.json
   ]
 }
 ```
-
-## How It Works
-
-1. `analyze()` streams the file line by line (low memory) and matches each line against
+How It Works
+`analyze()` streams the file line by line (low memory) and matches each line against
 pre-compiled regular expressions for SSH failures, invalid users, accepted logins and web requests.
-2. Web paths are URL-decoded before signature matching, so encoded payloads such as `%3Cscript%3E` are still caught.
-3. Per-IP failure counters are kept in file order, which is how a *login after failures* is detected.
-4. `build_report()` aggregates counts, ranks top offenders with `Counter.most_common`, and creates severity-ranked alerts.
-5. `render()` prints the tables using the `rich` library, and the report is written with `json.dump`.
-
-## Limitations
-
-* Matches the standard OpenSSH message format and Apache/Nginx combined format; other formats are counted as "unparsed".
-* Syslog lines carry no year, so SSH timestamps are stored exactly as they appear.
-* Signature matching is regex-based, so expect some false positives and misses compared to a real IDS/WAF.
-
-## Self-Attestation
-
+Web paths are URL-decoded before signature matching, so encoded payloads such as `%3Cscript%3E` are still caught.
+Per-IP failure counters are kept in file order, which is how a login after failures is detected.
+`build_report()` aggregates counts, ranks top offenders with `Counter.most_common`, and creates severity-ranked alerts.
+`render()` prints the tables using the `rich` library, and the report is written with `json.dump`.
+Validation
+The tool's counts were cross-checked against plain `grep` on the same file:
+```bash
+grep -c "Failed password" sample_input/sample.log     # 50  -> matches "Failed SSH logins"
+grep -c '" 404 ' sample_input/sample.log              # 31  -> matches "HTTP 404"
+```
+Raising `--threshold` to 20 drops the 8-attempt password sprayer from the brute-force alerts and keeps the 40-attempt attacker.
+A missing input file returns a clean error and exit code 1.
+Limitations
+Matches the standard OpenSSH message format and Apache/Nginx combined format; other formats are counted as "unparsed".
+Syslog lines carry no year, so SSH timestamps are stored exactly as they appear.
+Signature matching is regex-based, so expect some false positives and misses compared to a real IDS/WAF.
+A single request matching more than one attack signature is counted once per signature.
+Self-Attestation
 I self-sourced all materials, used only public/synthetic/self-owned resources, built a working tool, and performed non-destructive work.
-
