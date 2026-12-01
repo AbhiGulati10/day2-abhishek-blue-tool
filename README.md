@@ -34,7 +34,7 @@ Every alert gets a severity (CRITICAL / HIGH / MEDIUM) so the most important fin
 ## Project Structure
 
 ```
-day2-<yourname>-<track>-tool/
+day2-abhishek-blue-tool/
 ├── README.md
 ├── requirements.txt
 ├── log_analyzer.py          <- the tool
