@@ -84,10 +84,8 @@ Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
 ## Output Evidence
 
 ### Screenshot
+<img width="815" height="612" alt="terminal_run" src="https://github.com/user-attachments/assets/dd7fab16-31ae-40bb-b84a-a257972bc109" />
 
-> Note: replace this with your own screenshot of the tool running in your terminal.
-
-!\[Terminal run](screenshots/terminal\_run.png)
 
 ### Terminal output (text)
 
