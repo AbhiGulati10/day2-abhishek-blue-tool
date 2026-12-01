@@ -37,13 +37,13 @@ Every alert gets a severity (CRITICAL / HIGH / MEDIUM) so the most important fin
 day2-<yourname>-<track>-tool/
 ├── README.md
 ├── requirements.txt
-├── log\_analyzer.py          <- the tool
-├── generate\_sample\_log.py   <- creates the synthetic test log
-├── sample\_input/sample.log  <- synthetic log (RFC 5737 documentation IPs only)
-├── sample\_output/
+├── log_analyzer.py          <- the tool
+├── generate_sample_log.py   <- creates the synthetic test log
+├── sample_input/sample.log  <- synthetic log (RFC 5737 documentation IPs only)
+├── sample_output/
 │   ├── report.json          <- generated JSON report
-│   └── terminal\_output.txt  <- generated terminal summary (text)
-└── screenshots/terminal\_run.png
+│   └── terminal_output.txt  <- generated terminal summary (text)
+└── screenshots/terminal_run.png
 ```
 
 ## How to Run
@@ -52,8 +52,8 @@ Requires Python 3.8+.
 
 ```bash
 # 1. Clone and enter the repo
-git clone https://github.com/<user>/day2-<yourname>-<track>-tool.git
-cd day2-<yourname>-<track>-tool
+git clone https://github.com/AbhiGulati10/day2-abhishek-blue-tool.git
+cd day2-abhishek-blue-tool
 
 # 2. (Optional) virtual environment
 python3 -m venv venv
@@ -63,10 +63,10 @@ source venv/bin/activate          # Windows: venv\\Scripts\\activate
 pip install -r requirements.txt
 
 # 4. (Optional) regenerate the synthetic log
-python generate\_sample\_log.py
+python generate_sample_log.py
 
 # 5. Run the analyzer
-python log\_analyzer.py --input sample\_input/sample.log --output sample\_output/report.json
+python log_analyzer.py --input sample_input/sample.log --output sample_output/report.json
 ```
 
 **Options**
@@ -92,7 +92,7 @@ Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
 ```text
 ╭──────────────────────────────────────────╮
 │ Log Analyzer CLI v1.0.0                  │
-│ File: sample\_input/sample.log            │
+│ File: sample_input/sample.log            │
 │ Lines: 252 total, 252 parsed, 0 unparsed │
 ╰──────────────────────────────────────────╯
                  Indicator Summary                 
@@ -168,10 +168,10 @@ Exit code is `0` on success and `1` if the file is missing, unreadable or empty.
 │ MEDIUM   │ Scanner user-agent      │ 198.51.100.23 used scanner tooling in 41 requests         │
 └──────────┴─────────────────────────┴───────────────────────────────────────────────────────────┘
 
-Report saved to sample\_output/report.json
+Report saved to sample_output/report.json
 ```
 
-### `sample\_output/report.json` (excerpt, full file in the folder)
+### `sample_output/report.json` (excerpt, full file in the folder)
 
 ```json
 {
@@ -222,7 +222,7 @@ Report saved to sample\_output/report.json
 pre-compiled regular expressions for SSH failures, invalid users, accepted logins and web requests.
 2. Web paths are URL-decoded before signature matching, so encoded payloads such as `%3Cscript%3E` are still caught.
 3. Per-IP failure counters are kept in file order, which is how a *login after failures* is detected.
-4. `build\_report()` aggregates counts, ranks top offenders with `Counter.most\_common`, and creates severity-ranked alerts.
+4. `build_report()` aggregates counts, ranks top offenders with `Counter.most_common`, and creates severity-ranked alerts.
 5. `render()` prints the tables using the `rich` library, and the report is written with `json.dump`.
 
 ## Limitations
