@@ -48,7 +48,6 @@ day2-abhishek-blue-tool/
 │   └── terminal\_output.txt  <- generated terminal summary (text)
 └── screenshots/
     ├── terminal\_run.png     <- screenshot: end of run (alerts)
-    └── terminal\_run2.png    <- screenshot: start of run (command + summary)
 ```
 
 ## How to Run
